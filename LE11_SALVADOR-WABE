@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <stdio.h>
+
+int main() {
+    char name[100], section[50];
+    FILE*file;
+    
+    printf("Complete Name: ");
+    fgets (name, sizeof(name), stdin);
+    
+    printf("Section: ");
+    fgets (section, sizeof(section), stdin);
+    
+    file = fopen("students.txt","w");
+    if(file == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+    
+    fprintf (file, "Complete Name:%s", name);
+    fprintf (file, "Section: %s", section);
+    fclose(file);
+    
+    printf("Information Successfully saved to students.txt\n\n");
+    
+    file = fopen("students.txt","r");
+    if(file == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+    
+    char fname[30], fsection [30];
+    fgets(fname, sizeof(fname), file);
+    fgets(fsection, sizeof(fsection), file);
+    
+    printf("%s", fname);
+    printf("%s", fsection);
+    
+    fclose(file);
+      
+      return 0;
+}
